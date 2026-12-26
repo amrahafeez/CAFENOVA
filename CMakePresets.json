@@ -1,0 +1,27 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "qt-mingw",
+      "displayName": "Qt 6.12.1 MinGW",
+      "generator": "MinGW Makefiles",
+      "binaryDir": "${sourceDir}/build-vs",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_PREFIX_PATH": "C:/Qt/6.12.1/mingw_64",
+        "CMAKE_CXX_COMPILER": "C:/Qt/Tools/mingw1510_64/bin/g++.exe",
+        "CMAKE_MAKE_PROGRAM": "C:/Qt/Tools/mingw1510_64/bin/mingw32-make.exe",
+        "CAFENOVA_SERVER": "localhost"
+      },
+      "environment": {
+        "PATH": "C:/Qt/6.12.1/mingw_64/bin;C:/Qt/Tools/mingw1510_64/bin;$penv{PATH}"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "qt-mingw",
+      "configurePreset": "qt-mingw"
+    }
+  ]
+}

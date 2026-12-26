@@ -1,0 +1,44 @@
+{
+    "version": "2.0.0",
+    "options": {
+        "env": {
+            "PATH": "C:\\Qt\\6.12.1\\mingw_64\\bin;C:\\Qt\\Tools\\mingw1510_64\\bin;${env:PATH}"
+        }
+    },
+    "tasks": [
+        {
+            "label": "Configure",
+            "type": "process",
+            "command": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+            "args": [
+                "-S", "${workspaceFolder}",
+                "-B", "${workspaceFolder}/build-vscode",
+                "-G", "MinGW Makefiles",
+                "-DCMAKE_BUILD_TYPE=Debug",
+                "-DCMAKE_PREFIX_PATH=C:/Qt/6.12.1/mingw_64",
+                "-DCMAKE_CXX_COMPILER=C:/Qt/Tools/mingw1510_64/bin/g++.exe",
+                "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+                "-DCAFENOVA_SERVER=localhost"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Build",
+            "type": "process",
+            "command": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+            "args": ["--build", "${workspaceFolder}/build-vscode", "--parallel", "4"],
+            "dependsOn": "Configure",
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Run tests",
+            "type": "process",
+            "command": "C:\\Program Files\\CMake\\bin\\ctest.exe",
+            "args": ["--test-dir", "${workspaceFolder}/build-vscode", "--output-on-failure"],
+            "dependsOn": "Build",
+            "group": { "kind": "test", "isDefault": true },
+            "problemMatcher": []
+        }
+    ]
+}

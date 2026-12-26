@@ -1,0 +1,16 @@
+{
+    "cmake.generator": "MinGW Makefiles",
+    "cmake.buildDirectory": "${workspaceFolder}/build-vscode",
+    "cmake.configureSettings": {
+        "CMAKE_PREFIX_PATH": "C:/Qt/6.12.1/mingw_64",
+        "CMAKE_CXX_COMPILER": "C:/Qt/Tools/mingw1510_64/bin/g++.exe",
+        "CAFENOVA_SERVER": "localhost"
+    },
+    "cmake.environment": {
+        "PATH": "C:\\Qt\\6.12.1\\mingw_64\\bin;C:\\Qt\\Tools\\mingw1510_64\\bin;${env:PATH}"
+    },
+    "cmake.configureOnOpen": false,
+    "C_Cpp.default.compilerPath": "C:/Qt/Tools/mingw1510_64/bin/g++.exe",
+    "C_Cpp.default.cppStandard": "c++17",
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build-vscode/compile_commands.json"
+}

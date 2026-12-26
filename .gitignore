@@ -1,0 +1,19 @@
+# Built programs and temporary files
+build/
+build-*/
+app/
+.vs/
+
+# Zip copies of the code
+*.zip
+
+# Old drafts
+older_slides/
+
+# Server name saved on this PC
+server.txt
+
+# Documents with registration numbers (not uploaded)
+FINAL/
+report/
+docs/proposals/
